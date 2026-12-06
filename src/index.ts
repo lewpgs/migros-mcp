@@ -66,7 +66,7 @@ register(server, "search_products",
   SearchProductsSchema.shape, ({ query, language }) => searchProducts(query, language ?? "de"));
 
 register(server, "get_product_details",
-  "Get full product details including nutrition facts, ingredients, allergens, price, and ratings. Use search_products first to get product IDs.",
+  "Get full product details including nutrition facts, ingredients, allergens, price, ratings, and a product image URL (`image`, 480×360 JPEG). Use search_products first to get product IDs.",
   GetProductDetailsSchema.shape, ({ productIds }) => getProductDetails(productIds));
 
 register(server, "get_stock",
@@ -96,7 +96,7 @@ register(server, "get_recipe_details",
   GetRecipeDetailsSchema.shape, (args) => getRecipeDetails(args));
 
 register(server, "get_recipe_products",
-  "Fetch the Migros products Migusto suggests for a recipe, with name, price and the product UID that add_to_basket takes. Bridges recipes to shopping. Use the recipe ID from search_recipes (NOT the slug). Ingredients without a suggested product: use search_products.",
+  "Fetch the Migros products Migusto suggests for a recipe, with name, price, image URL and the product UID that add_to_basket takes. Bridges recipes to shopping. Use the recipe ID from search_recipes (NOT the slug). Ingredients without a suggested product: use search_products.",
   GetRecipeProductsSchema.shape, (args) => getRecipeProducts(args));
 
 // --- Authenticated: account ---

@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Added
 
+- `get_product_details` and `get_recipe_products` return the product image as `image`, a 480×360 JPEG address on image.migros.ch (about 10 KB). Claude can show or link it, and a client can send it on, for example as a photo in a chat.
 - A `LICENSE` file with the MIT license text. The package already said MIT; now the license itself ships with it, in the npm package and the Claude Desktop installer.
 
 ## [0.5.1] - 2026-11-08

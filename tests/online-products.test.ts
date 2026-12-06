@@ -220,6 +220,15 @@ describe("formatOnlineCard", () => {
     assert.match(String(out.source), /Migros Online/);
   });
 
+  it("adds the product image, falling back to the transparent one", () => {
+    const transparent = { url: "https://image.migros.ch/d/{stack}/abc123/penne.png" };
+    assert.equal(
+      formatOnlineCard({ ...partnerCard, imageTransparent: transparent }).image,
+      "https://image.migros.ch/d/mo-boxed/v-w-480-h-360/abc123/penne.png",
+    );
+    assert.equal("image" in formatOnlineCard({ ...partnerCard, images: [], imageTransparent: undefined }), false);
+  });
+
   it("doesn't mark products without a Partner badge as partner", () => {
     const card = { ...partnerCard, offer: { ...partnerCard.offer, badges: [{ type: "PROMOTION" }] } };
     assert.equal("partner" in formatOnlineCard(card), false);
