@@ -57,7 +57,7 @@ import {
 // Server + tool registrations
 // ---------------------------------------------------------------------------
 
-const server = new McpServer({ name: "migros-mcp", version: "0.5.1" });
+const server = new McpServer({ name: "migros-mcp", version: "0.6.0" });
 
 // --- Anonymous: search & browse ---
 
