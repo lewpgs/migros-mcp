@@ -152,14 +152,14 @@ These are what Claude calls behind the scenes. You don't need them to use it.
 | Tool | What it does |
 |---|---|
 | `search_products` | Search products by name or keyword, including ones sold only online (such as "Partner" products). |
-| `get_product_details` | Nutrition, ingredients, allergens, price and ratings. Online-only products also get their online price and a Partner flag. |
+| `get_product_details` | Nutrition, ingredients, allergens, price, ratings and a picture. Online-only products also get their online price and a Partner flag, and may have no picture. |
 | `get_stock` | Whether a product is in stock at a given store. Updated once a day. |
 | `get_categories` | All Migros product categories. |
 | `search_stores` | Stores near a place, with addresses and opening hours. |
 | `get_promotions` | Current promotions and deals. |
 | `search_recipes` | Search Migusto, Migros' recipe site, by text and/or ingredients. German, French and Italian only. |
 | `get_recipe_details` | A full recipe: ingredients, steps, photos, nutrition. |
-| `get_recipe_products` | The Migros products Migusto suggests for a recipe, with name and price, ready for `add_to_basket`. |
+| `get_recipe_products` | The Migros products Migusto suggests for a recipe, with name, price and picture, ready for `add_to_basket`. |
 
 **With your account**
 
