@@ -20,6 +20,12 @@ import { imageUrl, productIdsFromRecipe, recipeLanguage } from "./recipes.js";
  */
 const PRODUCT_IMAGE_STACK = "mo-boxed/v-w-480-h-360";
 
+/**
+ * Only image.migros.ch knows that size. Online-only products (e.g. "Partner")
+ * keep their pictures on another image service, which answers 400 for it.
+ */
+const PRODUCT_IMAGE_HOST = "https://image.migros.ch/";
+
 export async function searchProducts(
   query: string,
   language: string
@@ -114,7 +120,7 @@ function formatProduct(product: Record<string, unknown>): Record<string, unknown
   };
 
   const image = imageUrl((p.images as unknown[] | undefined)?.[0] ?? p.imageTransparent, PRODUCT_IMAGE_STACK);
-  if (image) formatted.image = image;
+  if (image?.startsWith(PRODUCT_IMAGE_HOST)) formatted.image = image;
 
   // Price info (under offer.price)
   const offer = p.offer as Record<string, unknown> | undefined;

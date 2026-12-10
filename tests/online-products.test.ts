@@ -229,6 +229,15 @@ describe("formatOnlineCard", () => {
     assert.equal("image" in formatOnlineCard({ ...partnerCard, images: [], imageTransparent: undefined }), false);
   });
 
+  it("leaves the image out when it isn't on image.migros.ch", () => {
+    // Shaped like the picture of a partner product on the website (10.12.2026).
+    const elsewhere = {
+      cdn: "cloudinary",
+      url: "https://www-leshop-ch-cld-res.cloudinary.com/image/upload/{stack}/v1725541292/prod/catalog/product/product-222716",
+    };
+    assert.equal("image" in formatOnlineCard({ ...partnerCard, images: [elsewhere], imageTransparent: elsewhere }), false);
+  });
+
   it("doesn't mark products without a Partner badge as partner", () => {
     const card = { ...partnerCard, offer: { ...partnerCard.offer, badges: [{ type: "PROMOTION" }] } };
     assert.equal("partner" in formatOnlineCard(card), false);
