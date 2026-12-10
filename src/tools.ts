@@ -12,7 +12,19 @@ import {
   isMigrosIdList,
 } from "./migros.js";
 import { uidsNeedingOnlinePrice } from "./online.js";
-import { productIdsFromRecipe, recipeLanguage } from "./recipes.js";
+import { imageUrl, productIdsFromRecipe, recipeLanguage } from "./recipes.js";
+
+/**
+ * Size for product images on image.migros.ch: a 480×360 JPEG of about 10 KB.
+ * The width-only size Migusto uses for recipes answers 404 there.
+ */
+const PRODUCT_IMAGE_STACK = "mo-boxed/v-w-480-h-360";
+
+/**
+ * Only image.migros.ch knows that size. Online-only products (e.g. "Partner")
+ * keep their pictures on another image service, which answers 400 for it.
+ */
+const PRODUCT_IMAGE_HOST = "https://image.migros.ch/";
 
 export async function searchProducts(
   query: string,
@@ -106,6 +118,9 @@ function formatProduct(product: Record<string, unknown>): Record<string, unknown
     versioning: p.versioning,
     description: p.description,
   };
+
+  const image = imageUrl((p.images as unknown[] | undefined)?.[0] ?? p.imageTransparent, PRODUCT_IMAGE_STACK);
+  if (image?.startsWith(PRODUCT_IMAGE_HOST)) formatted.image = image;
 
   // Price info (under offer.price)
   const offer = p.offer as Record<string, unknown> | undefined;
@@ -385,6 +400,7 @@ export function recipeProduct(id: string, details: Record<string, unknown>[]): R
     price: f.price,
     promoPrice: f.promoPrice,
     quantity: f.quantity,
+    image: f.image,
   };
   for (const k of Object.keys(out)) if (out[k] === undefined) delete out[k];
   return out;

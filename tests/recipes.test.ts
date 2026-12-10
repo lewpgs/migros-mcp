@@ -275,6 +275,19 @@ describe("recipe products for the basket", () => {
     });
   });
 
+  it("passes on the product image with the size filled in", () => {
+    const withImage = [
+      {
+        ...details[0],
+        images: [{ cdn: "rokka", url: "https://image.migros.ch/d/{stack}/o-af-1-t.clr-fff/abc123/marroni.jpg" }],
+      },
+    ];
+    assert.equal(
+      recipeProduct("266101701000", withImage).image,
+      "https://image.migros.ch/d/mo-boxed/v-w-480-h-360/o-af-1-t.clr-fff/abc123/marroni.jpg",
+    );
+  });
+
   it("keeps the bare id when the product details don't know it", () => {
     assert.deepEqual(recipeProduct("999999999999", details), { migrosId: "999999999999" });
     assert.deepEqual(recipeProduct("100000001", []), { uid: "100000001" });

@@ -105,7 +105,7 @@ function idOf(v: unknown): string | undefined {
 }
 
 /** An image address with the size filled in, from a plain address or an image object. */
-export function imageUrl(image: unknown): string | undefined {
+export function imageUrl(image: unknown, stack = IMAGE_STACK): string | undefined {
   let url: string | undefined;
   if (typeof image === "string") url = image;
   else if (image && typeof image === "object") {
@@ -114,7 +114,7 @@ export function imageUrl(image: unknown): string | undefined {
     const pick = sources.find((x) => x?.ratio === "4-3") ?? sources[0];
     url = str(img.url) ?? str(img.src) ?? str(pick?.url);
   }
-  return url?.replace("{stack}", IMAGE_STACK);
+  return url?.replace("{stack}", stack);
 }
 
 /** The slug of a Migusto recipe address, `/de/rezepte/<slug>/<id>`. */
