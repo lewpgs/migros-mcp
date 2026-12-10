@@ -13,6 +13,10 @@ All notable changes to this project are documented here. The format is based on 
 
 - A `LICENSE` file with the MIT license text. The package already said MIT; now the license itself ships with it, in the npm package and the Claude Desktop installer.
 
+### Security
+
+- `cross-spawn` updated from 7.0.6 to 7.1.2 in the lockfile (`npm audit fix`), which clears three advisories about running commands on Windows. It comes with the MCP SDK, in a part this server doesn't use, and npx installs already picked up the newer version on their own. The Claude Desktop installer is built from the lockfile, so it gets it with the next release. What `npm audit` still lists needs breaking upgrades: zod 4, and `css-what` and `glob`, which come with `migros-api-wrapper`.
+
 ## [0.5.1] - 2026-11-08
 
 ### Fixed
