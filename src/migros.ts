@@ -1,4 +1,11 @@
-import { MigrosAPI } from "migros-api-wrapper";
+import {
+  fetchGuestToken,
+  fetchProductDetails,
+  fetchProductSupply,
+  fetchPromotions,
+  fetchStores,
+  searchInStore,
+} from "./catalogue.js";
 import { getOnlineCards, mergeSearchResults, searchOnline, type SearchResult } from "./online.js";
 import { fetchCategories } from "./categories.js";
 import {
@@ -12,8 +19,6 @@ import {
   type RecipeSummary,
 } from "./recipes.js";
 
-const migros = new MigrosAPI();
-
 let cachedToken: string | null = null;
 
 async function getToken(): Promise<string> {
@@ -21,9 +26,8 @@ async function getToken(): Promise<string> {
     return cachedToken;
   }
 
-  const result = await migros.account.oauth2.loginGuestToken();
-  cachedToken = result.token as string;
-  return cachedToken!;
+  cachedToken = await fetchGuestToken();
+  return cachedToken;
 }
 
 /**
@@ -61,11 +65,7 @@ export async function searchProducts(
 ): Promise<SearchResult> {
   return withToken(async (token) => {
     const [result, onlineIds] = await Promise.all([
-      migros.products.productSearch.searchProduct(
-        { query, language: language as any },
-        {},
-        token
-      ),
+      searchInStore(query, language, token),
       searchOnline(query, language, token).catch(() => [] as string[]),
     ]);
     return mergeSearchResults(
@@ -102,15 +102,7 @@ export async function getProductDetails(
 ): Promise<unknown[]> {
   return withToken(async (token) => {
     // Detect if IDs are migrosIds (long numeric, 12+ digits) or uids (shorter numeric)
-    const isMigrosId = isMigrosIdList(productIds);
-    const params = isMigrosId
-      ? { migrosIds: productIds.join(",") }
-      : { uids: productIds };
-    const result = await migros.products.productDisplay.getProductDetails(
-      params as any,
-      token
-    );
-    return result ?? [];
+    return fetchProductDetails(productIds, isMigrosIdList(productIds) ? "migrosIds" : "uids", token);
   });
 }
 
@@ -119,11 +111,8 @@ export async function getStock(
   storeId: string
 ): Promise<{ catalogItemId: string; stock: number | null }> {
   return withToken(async (token) => {
-    const result = await migros.products.productStock.getProductSupply(
-      { pids: productId, costCenterIds: storeId } as any,
-      token
-    );
-    const avail = (result?.availabilities as Array<{ id: string; stock: number }>) ?? [];
+    const result = await fetchProductSupply(productId, storeId, token);
+    const avail = result?.availabilities ?? [];
     const match = avail.find((a) => a.id === storeId);
     return {
       catalogItemId: result?.catalogItemId ?? productId,
@@ -132,33 +121,21 @@ export async function getStock(
   });
 }
 
-/** The wrapper's categoryList() calls an address Migros removed, so this has its own request. */
 export async function getCategories(): Promise<unknown[]> {
   return withToken((token) => fetchCategories(token, "de"));
 }
 
 export async function searchStores(query: string): Promise<unknown[]> {
-  return withToken(async (token) => {
-    const result = await migros.stores.searchStores({ query }, token);
-    return result ?? [];
-  });
+  return withToken((token) => fetchStores(query, token));
 }
 
 export async function getPromotions(query: string): Promise<unknown> {
-  return withToken(async (token) => {
-    const result =
-      await migros.products.productDisplay.getProductPromotionSearch(
-        { query },
-        token
-      );
-    return result?.items ?? [];
-  });
+  return withToken((token) => fetchPromotions(query, token));
 }
 
 // ---------------------------------------------------------------------------
 // Recipes: Migusto pages (search, details by slug) and the migros.ch recipe
-// API (one recipe by id). The wrapper's Migusto calls hit an API Migusto
-// removed, see recipes.ts.
+// API (one recipe by id). See recipes.ts.
 // ---------------------------------------------------------------------------
 
 /** No token: Migusto's recipe list is a public web page. */

@@ -4,8 +4,7 @@ import { defaultGet, getMigros, migrosHeaders, type Get } from "./http.js";
  * Recipes (Migusto, Migros' recipe site).
  *
  * Migusto moved to a new website in 2026. Its old JSON API (`.rest/recipes/v1`
- * and `.rest/recipeProducts/v1`, which migros-api-wrapper calls) now answers
- * with a 404 web page (checked 08.11.2026). What replaces it:
+ * and `.rest/recipeProducts/v1`) now answers with a 404 web page (checked 08.11.2026). What replaces it:
  *
  * - search: Migusto's recipe list page, `/de/rezept-uebersicht?q=<text>`.
  *   migros.ch also has a recipe search API, but it ignores search text

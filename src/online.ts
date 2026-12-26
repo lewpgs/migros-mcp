@@ -5,12 +5,12 @@ export type { Post };
 /**
  * The Migros Online (home delivery) catalogue.
  *
- * The search in migros-api-wrapper only covers what's sold in stores. Some
+ * The search in catalogue.ts only covers what's sold in stores. Some
  * products exist only in the online shop, for example "Partner" products
  * that are delivered but never stocked in a store (issue #8). The website
  * finds those with a separate search when it is in "order online" mode, and
  * loads their price and name from product cards for the online channel.
- * Both calls are anonymous and take the same guest token as the wrapper.
+ * Both calls are anonymous and take the same guest token as the in-store calls.
  */
 
 const SEARCH_PATH = "/product-display/public/v2/products/search";
