@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The anonymous product, stock, store and promotion calls are now made by this package itself instead of through `migros-api-wrapper`, with the same addresses and request bodies. They share the 10 s timeout the other anonymous calls already had. The `MIGROS_API_WRAPPER_USERAGENT` variable still works.
+
+### Fixed
+
+- Characters such as `&` and `#` in a store search are now sent as part of the search text instead of cutting it off.
+
+### Security
+
+- `migros-api-wrapper` is no longer a dependency. It brought in `cheerio` and its HTML parsers (`domutils`, `parse5`, `css-what`), which have open advisories and no fixed `cheerio` release yet. This server never used that part. The high-severity zod advisory is still open and needs zod 4 (#17).
+
 ## [0.6.0] - 2026-12-10
 
 ### Fixed

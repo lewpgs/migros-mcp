@@ -186,7 +186,7 @@ These are what Claude calls behind the scenes. You don't need them to use it.
 
 <br>
 
-- **Without an account**, it uses [migros-api-wrapper](https://www.npmjs.com/package/migros-api-wrapper) and the same addresses the Migros website calls, with a guest token it fetches at startup.
+- **Without an account**, it uses the same addresses the Migros website calls, with a guest token it fetches at startup.
 - **With an account**, it signs in at `login.migros.ch` the way a browser does (email, then password, then the 2FA code if your account has one) and saves the login. The access token only lasts a short while, so it's renewed quietly from the saved login, without signing in again. A full sign-in only happens when Migros ends the saved login.
 - Saving the login matters because Migros' sign-in page sits behind Cloudflare, which blocks computers that sign in too often.
 - Without a setup key, once it knows your account needs a code, it waits until Claude has one before sending your password. That way it never starts a sign-in it can't finish.

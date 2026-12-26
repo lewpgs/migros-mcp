@@ -2,8 +2,7 @@ import { defaultGet, getMigros, migrosHeaders, type Get } from "./http.js";
 
 /**
  * The product category tree ("storemap"). Migros moved it from
- * /onesearch-oc-seaapi/public/v2/storemap, which migros-api-wrapper still
- * calls and which now answers 404 (checked 08.11.2026).
+ * /onesearch-oc-seaapi/public/v2/storemap, which now answers 404 (checked 08.11.2026).
  */
 
 const STOREMAP_PATH = "/product-display/public/v1/storemap";
